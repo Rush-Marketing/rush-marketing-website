@@ -118,7 +118,7 @@ export const employees: Employee[] = [
     isLead: true,
   },
   {
-    name: "Inge Heiltjes",
+    name: "Inge Heijltjes",
     role: "Lead design",
     teamSlug: "merk-content",
     bio: "Onze maker. Geef haar een briefing en je krijgt werk dat klopt.",
