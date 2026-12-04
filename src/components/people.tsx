@@ -92,7 +92,7 @@ function TeamRail({ team }: { team: Team }) {
           <div key={p.name} className="card" tabIndex={0}>
             <div className="photo">
               {p.avatarUrl ? (
-                <Image src={p.avatarUrl} alt={p.name} fill sizes="240px" />
+                <Image src={p.avatarUrl} alt={p.name} fill sizes="240px" quality={90} />
               ) : (
                 <span className="initials" aria-hidden="true">
                   {initials(p.name)}
