@@ -262,6 +262,15 @@ export const employees: Employee[] = [
     callFor: "Data-vragen, BI-aansluiting en datapipeline issues.",
     avatarUrl: "/team/arend-van-der-pauw.jpg",
   },
+  {
+    name: "Kylian Gerner",
+    role: "Developer & AI specialist",
+    teamSlug: "tech-innovatie",
+    // CONCEPT: bio en callFor nog laten bevestigen door Kylian.
+    bio: "Bouwt mee aan onze tooling en zet AI in waar het werk slimmer en makkelijker wordt.",
+    callFor: "Development, AI-toepassingen en automatisering.",
+    avatarUrl: "/team/kylian-gerner.jpg",
+  },
 
   // Formulemanagement
   {
