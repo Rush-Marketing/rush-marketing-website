@@ -143,7 +143,7 @@ export const employees: Employee[] = [
   },
   {
     name: "Liza Yeung",
-    role: "Marketing Coördinator",
+    role: "Marketing coördinator",
     teamSlug: "merk-content",
     bio: "Houdt het overzicht over campagnes, planning en beeld. Zorgt dat alles op tijd klaarstaat.",
     callFor: "Campagneplanning, fotografie en afstemming met team Merk & Content.",
@@ -151,7 +151,7 @@ export const employees: Employee[] = [
   },
   {
     name: "Jasper van Alst",
-    role: "Content marketeer",
+    role: "Digital content marketeer",
     teamSlug: "merk-content",
     bio: "Maakt de content waarmee onze merken elke week zichtbaar zijn, van socials tot campagne.",
     callFor: "Socials, content en campagnes.",
@@ -186,7 +186,7 @@ export const employees: Employee[] = [
   },
   {
     name: "Nordin Verwey",
-    role: "Marketing Automation Specialist",
+    role: "Marketing automation specialist",
     teamSlug: "performance-groei",
     bio: "Laat alle flows flowen, vooral die van onze e-mails. Denk aan magazine-mails, de 3D-tool en afspraakbevestigingen.",
     callFor: "Alles rond onze e-mails. Foutje gezien? Foto onjuist? Nordin helpt je verder.",
@@ -205,7 +205,7 @@ export const employees: Employee[] = [
   },
   {
     name: "Pascal Reulink",
-    role: "Retail Specialist",
+    role: "Retail specialist",
     teamSlug: "franchise-activatie",
     bio: "Onze specialist in winkelbeleving en retailactivatie. Verbindt formule, marketing en winkelvloer.",
     callFor: "Winkeloptimalisatie, instore marketing, retailactivatie, winkeluitstraling en (ver)bouwprojecten.",
@@ -248,7 +248,7 @@ export const employees: Employee[] = [
   },
   {
     name: "Bas Prinsen",
-    role: "Product Owner",
+    role: "Product owner",
     teamSlug: "tech-innovatie",
     bio: "Onze bouwer. Zorgt dat de websites van K4A en S4A doen wat ze moeten doen.",
     callFor: "Website-vragen, techniek en data.",
@@ -266,7 +266,7 @@ export const employees: Employee[] = [
   // Formulemanagement
   {
     name: "Tjerk Wiggers",
-    role: "Franchise Performance Manager K4A",
+    role: "Franchise performance manager K4A",
     teamSlug: "formulemanagement",
     bio: "Bewaakt collectie, kaders en samenwerking met K4A-winkels.",
     callFor: "K4A-formule, collectie, winkelpresentatie en K4A-leveranciers.",

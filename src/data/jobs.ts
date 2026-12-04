@@ -23,7 +23,7 @@ export type Job = {
 export const jobs: Job[] = [
   {
     slug: "coordinator-franchise",
-    title: "Coördinator Franchise",
+    title: "Coördinator franchise",
     status: "Nieuw",
     team: "Franchise & Lokale Activatie",
     summary:
@@ -116,7 +116,7 @@ export const jobs: Job[] = [
   },
   {
     slug: "category-manager-sanitair",
-    title: "Category Manager Sanitair",
+    title: "Category manager sanitair",
     status: "Nieuw",
     team: "Formulemanagement",
     summary:
