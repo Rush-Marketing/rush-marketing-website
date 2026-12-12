@@ -29,20 +29,27 @@ src/
 │   ├── page.tsx                 # homepage (composeert alle secties)
 │   └── vacatures/[slug]/page.tsx # statisch gegenereerde vacature-detail pagina's
 ├── components/                  # één bestand per sectie
-│   ├── nav.tsx, hero.tsx, stats.tsx, about.tsx, ondernemers.tsx, martech.tsx,
-│   ├── brands.tsx, culture-quote.tsx, values.tsx, perks.tsx,
+│   ├── nav.tsx, hero.tsx, ondernemers.tsx, martech.tsx,
+│   ├── brands.tsx, values.tsx, perks.tsx,
 │   ├── office.tsx, jobs.tsx, open-cta.tsx,
 │   ├── contact.tsx, footer.tsx
-│   ├── people.tsx               # client component: per team een carrousel-rail met pijlknoppen
+│   ├── about.tsx                # client: 'Wie wij zijn' met momenten in cirkel + boog, waardenring en oplopende cijfers
+│   ├── campagnes.tsx            # campagnewand: echte uitingen in twee schuivende rijen + BTS-loop
+│   ├── projecten.tsx            # client: filterbare projectenmuur met lightbox en video-loops
+│   ├── loop-video.tsx           # client: stille loop die alleen speelt in beeld (poster bij reduced motion)
+│   ├── people.tsx               # client: één teamgalerij met filterknoppen per team (mobiel eerst 8)
+│   ├── spotlight.tsx            # client: lijst + beeld in boog of cirkel (ondernemers, arbeidsvoorwaarden)
 │   ├── smooth-scroll.tsx        # client component (anchor scroll met nav-offset)
 │   └── reveal.tsx               # client component (scroll-reveal via IntersectionObserver)
 ├── data/
 │   ├── jobs.ts                  # vacatures + detail content (slug, summary, responsibilities, requirements)
-│   └── employees.ts             # 22 mensen in 7 groepen — bron: "Wie doet wat bij 4All" (mei 2026), wordt Payload-fetch
+│   ├── employees.ts             # 22 mensen in 7 groepen — bron: "Wie doet wat bij 4All" (mei 2026), wordt Payload-fetch
+│   ├── projecten.ts             # projectenmuur + campagnewand (uitingen): beeld in public/imagery/{inactie,campagnes,video}
+│   └── sollicitatie.ts          # sollicitatieroute, gedeeld door homepage (proces.tsx) en vacaturepagina's
 └── public/
     ├── fonts/                   # Bogart Semibold + Bold (.ttf)
     ├── logos/                   # Rush, K4A, S4A logos + zo-fijn-script.png (wit handschrift-element)
-    ├── imagery/                 # sfeerfoto's, rush-office-*.jpg (kantoor), rush-teamfoto.jpg
+    ├── imagery/                 # sfeerfoto's, inactie/ (mensen in actie), campagnes/ (afgeronde uitingen), video/ (stille loops 1-3 MB met poster)
     └── team/                    # 22 medewerkersportretten (geoptimaliseerd, max 900px)
 ```
 
@@ -81,6 +88,8 @@ Warm, helder en menselijk. **Geen em-dashes** (—). Gebruik punt, komma of dubb
 - **Anchor links** (`href="#section"`): `<a>` is oké. SmoothScroll component vangt ze af en scrollt met offset voor de fixed nav.
 - **CSS-centric**: alle styling in `globals.css` met BEM-achtige class-namen (`.hero`, `.people .card .overlay`). Geen Tailwind utilities in JSX op een paar uitzonderingen na.
 - **Responsive breakpoints**: 960px (hoofdbreekpunt, mobiel stacked) + 560px (brede grids naar 1 kolom) in `globals.css`.
+- **Kleurbalans (brandbook)**: crème 60 / groen 30 / goud 10. Diepgroen alleen voor de footer. Eyebrows (`.hand`) zijn klein kapitaal met een goudblokje; de slogan staat alleen als beeldbestand.
+- **Beeld**: alleen echte, afgeronde uitingen en eigen foto's. Geen drinkfoto's, geen klantgezinnen, geen herkenbare kinderen. Let op: Tailwind-utilities als `.ring` botsen met eigen class-namen.
 - **Scroll-reveal**: zet `data-reveal` (of `data-reveal="1..3"` voor stagger-delay) op een element; `reveal.tsx` voegt `.in` toe zodra het in beeld komt. Respecteert `prefers-reduced-motion`.
 
 ## Data model
@@ -95,6 +104,8 @@ type Job = {
   summary: string;              // lede op detail page
   responsibilities: string[];   // "Wat ga je doen?"
   requirements: string[];       // "Wat breng je mee?"
+  facts?: { label, value }[];   // extra regels "In het kort" (uren, contract, start); salaris alleen na akkoord directie
+  teamSlug?: TeamSlug;          // toont "Je nieuwe collega's" uit employees.ts
 };
 ```
 Vacatures komen uit **"Wie doet wat bij 4All" (mei 2026)**, sectie "Openstaande plekken". Teksten zijn in Rush voice, klaar voor het content/recruitmentteam om te finetunen.

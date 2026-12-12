@@ -18,6 +18,9 @@ export function Nav() {
             <a href="#about">Wie wij zijn</a>
           </li>
           <li>
+            <a href="#projecten">Wat we maken</a>
+          </li>
+          <li>
             <a href="#ondernemers">Ondernemers</a>
           </li>
           <li>

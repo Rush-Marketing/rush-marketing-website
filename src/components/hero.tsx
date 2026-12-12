@@ -6,9 +6,7 @@ import { openJobs } from "@/data/jobs";
 export function Hero() {
   return (
     <header className="hero" id="top">
-      <div className="bg" aria-hidden="true">
-        <HeroBackground />
-      </div>
+      <HeroBackground />
       <div className="container inner">
         <p className="kicker" data-reveal>
           Werken bij Rush Marketing
@@ -36,7 +34,6 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <span className="caption">Ons kantoor · Raadhuisstraat, Doetinchem</span>
       <a href="#about" className="scroll-cue" aria-label="Scroll naar beneden">
         <span className="chevron" />
       </a>

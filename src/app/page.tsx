@@ -1,7 +1,7 @@
 import { About } from "@/components/about";
+import { Campagnes } from "@/components/campagnes";
 import { Brands } from "@/components/brands";
 import { Contact } from "@/components/contact";
-import { CultureQuote } from "@/components/culture-quote";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Jobs } from "@/components/jobs";
@@ -12,10 +12,10 @@ import { Ondernemers } from "@/components/ondernemers";
 import { OpenCta } from "@/components/open-cta";
 import { People } from "@/components/people";
 import { Perks } from "@/components/perks";
+import { Projecten } from "@/components/projecten";
 import { Proces } from "@/components/proces";
 import { Reveal } from "@/components/reveal";
 import { SmoothScroll } from "@/components/smooth-scroll";
-import { Stats } from "@/components/stats";
 import { Values } from "@/components/values";
 import { Winkelkaart } from "@/components/winkelkaart";
 
@@ -26,9 +26,9 @@ export default function HomePage() {
       <Reveal />
       <Nav />
       <Hero />
-      <Stats />
       <About />
-      <CultureQuote />
+      <Campagnes />
+      <Projecten />
       <Ondernemers />
       <Martech />
       <Brands />

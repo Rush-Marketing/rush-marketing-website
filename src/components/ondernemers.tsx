@@ -1,19 +1,41 @@
-const pillars = [
+import { Spotlight, type SpotItem } from "@/components/spotlight";
+
+const pillars: SpotItem[] = [
   {
     title: "Marketeers als collega's, geen bureau als leverancier",
-    body: "Ons hele team werkt maar voor twee merken: Kitchen4All en Sani4All. We kennen elke winkel, elke regio en elke actie. Elke campagne start met die context.",
+    body: "We werken maar voor twee formules. We kennen elke winkel, elke regio en elke actie.",
+    img: {
+      src: "/imagery/inactie/franchise-q3-gesprek.jpg",
+      alt: "Drie mannen in gesprek tijdens de franchisedag",
+      position: "50% 35%",
+    },
   },
   {
     title: "Lokaal wint van landelijk",
-    body: "Een landelijke commercial vult geen winkel in Hoogeveen. Daarom bouwen we campagnes rond jouw verzorgingsgebied, en staan we naast je bij een opening, verbouwing of lokale actie.",
+    body: "Een landelijke commercial vult geen winkel in Hoogeveen. Daarom bouwen we campagnes rond jouw regio.",
+    img: {
+      src: "/imagery/campagnes/lokaal-emmen.jpg",
+      alt: "Still uit de lokale tv-spot van de winkel in Emmen",
+      position: "50% 40%",
+    },
   },
   {
     title: "Data op de werkvloer, niet in de kelder",
-    body: "Geen veertig dashboards, maar heldere cijfers waar je iets mee kunt. Zodat jij beslissingen neemt op basis van wat er echt gebeurt in jouw winkel.",
+    body: "Geen veertig dashboards, maar heldere cijfers over wat er echt gebeurt in jouw winkel.",
+    img: {
+      src: "/imagery/inactie/studio-telefoon.jpg",
+      alt: "4All Studio op een telefoon",
+      position: "50% 45%",
+    },
   },
   {
     title: "Slimmer met tech, persoonlijk in de winkel",
-    body: "We bouwen ons eigen platform en zetten AI in om ruis en dubbel werk weg te halen. Zo houd jij tijd over voor waar het om draait: jouw klanten.",
+    body: "Eigen platform en AI halen dubbel werk weg. Zo houd jij tijd over voor je klanten.",
+    img: {
+      src: "/imagery/inactie/emmen-advies.jpg",
+      alt: "Een adviseur lacht aan tafel in de winkel in Emmen",
+      position: "35% 40%",
+    },
   },
 ];
 
@@ -21,32 +43,28 @@ export function Ondernemers() {
   return (
     <section className="ondernemers" id="ondernemers">
       <div className="container">
-        <div className="section-intro">
-          <span className="hand" data-reveal>
-            Voor onze ondernemers
-          </span>
-          <h2 data-reveal="1">
-            Retail kan anders.
-            <br />
-            Dat bewijzen we <em>samen</em>.
-          </h2>
-          <p data-reveal="2">
-            De 49 winkels van Kitchen4All en Sani4All worden gerund door ondernemers die met
-            passie hun zaak draaien. Zij staan elke dag voor hun klanten. Wij staan elke dag voor
-            hen. Minder traditioneel, moderner, en altijd met de winkel als vertrekpunt.
-          </p>
-        </div>
-        <div className="grid">
-          {pillars.map((pillar, i) => (
-            <div key={pillar.title} className="pillar" data-reveal={i % 2}>
-              <h3>{pillar.title}</h3>
-              <p>{pillar.body}</p>
+        <Spotlight
+          items={pillars}
+          shape="arch"
+          stage="right"
+          label="Hoe we werken voor de ondernemers"
+          head={
+            <div className="split-head">
+              <span className="hand" data-reveal>
+                Voor onze ondernemers
+              </span>
+              <h2 data-reveal="1">
+                Retail kan anders.
+                <br />
+                Dat bewijzen we <em>samen</em>.
+              </h2>
+              <p className="lede" data-reveal="2">
+                Zij staan elke dag voor hun klanten. Wij staan elke dag voor
+                hen.
+              </p>
             </div>
-          ))}
-        </div>
-        <p className="closing" data-reveal>
-          Ondernemen doe je zelf. Maar bij 4All doe je &apos;t nooit alleen.
-        </p>
+          }
+        />
       </div>
     </section>
   );

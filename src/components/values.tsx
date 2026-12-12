@@ -1,18 +1,23 @@
+import Image from "next/image";
+
 const values = [
   {
     title: "Echt ontzorgen",
     motto: "Underpromise, overdeliver. Mikken op een 9+.",
-    body: "We doen wat we beloven, denken vooruit en nemen eigenaarschap. We spreken een plan af en houden ons eraan. Niet omdat het moet, maar omdat we het de ondernemers gunnen.",
+    body: "We doen wat we beloven, denken vooruit en nemen eigenaarschap.",
+    img: { src: "/imagery/inactie/opening-maassluis-loper.jpg", alt: "De rode loper ligt klaar bij de opening in Maassluis", position: "50% 50%" },
   },
   {
     title: "Samen dichtbij",
     motto: "Dichtbij als voorwaarde.",
-    body: "We kennen de ondernemers persoonlijk en weten wat er speelt. We zijn benaderbaar en gelijkwaardig, vragen en bieden hulp, ook tussen teams. En we zeggen het eerlijk als iets niet kan.",
+    body: "We kennen de ondernemers persoonlijk en zeggen het eerlijk als iets niet kan.",
+    img: { src: "/imagery/inactie/opening-leiderdorp-team.jpg", alt: "Vier mannen poseren tussen de ballonnen bij de opening van Sani4All Leiderdorp", position: "50% 35%" },
   },
   {
     title: "Steeds slimmer",
     motto: "Start before you're ready.",
-    body: "Het hoeft niet perfect: gewoon doen en gaan. We maken het snel concreet, proberen het uit en kijken of het werkt. Nieuwsgierigheid is de motor, techniek de versneller en nooit het doel.",
+    body: "Snel concreet maken, uitproberen, kijken of het werkt. Techniek is de versneller, nooit het doel.",
+    img: { src: "/imagery/inactie/merk-lego.jpg", alt: "Collega's bouwen met lego tijdens een merksessie", position: "50% 45%" },
   },
 ];
 
@@ -25,22 +30,36 @@ export function Values() {
             Onze kernwaarden
           </span>
           <h2 data-reveal="1">
-            Fijn om
-            <br />
-            erbij te <em>zijn</em>.
+            Fijn om erbij te <em>zijn</em>.
           </h2>
-          <p data-reveal="2">
-            Dat moet een ondernemer, een collega en een klant voelen als ze met Rush werken. Met MT
-            en directie hebben we drie kernwaarden vastgesteld. Ze sturen hoe we werken,
-            samenwerken en groeien.
-          </p>
+          <p data-reveal="2">Dat moet een ondernemer, een collega en een klant voelen.</p>
         </div>
         <div className="grid">
           {values.map((v, i) => (
-            <div key={v.title} className="value" data-reveal={i}>
+            <div key={v.title} className="value" data-reveal={i} tabIndex={0}>
+              <div className="orb">
+                <div className="disc" aria-hidden="true" />
+                <div className="lens">
+                  <Image
+                    src={v.img.src}
+                    alt={v.img.alt}
+                    fill
+                    sizes="(max-width: 960px) 70vw, 340px"
+                    style={{ objectPosition: v.img.position }}
+                  />
+                  <div className="veil">
+                    <p>{v.body}</p>
+                  </div>
+                </div>
+                <span className="num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
               <h3>{v.title}</h3>
               <span className="motto">{v.motto}</span>
-              <p>{v.body}</p>
+              <p className="vbody" aria-hidden="true">
+                {v.body}
+              </p>
             </div>
           ))}
         </div>

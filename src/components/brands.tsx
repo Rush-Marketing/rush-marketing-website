@@ -35,9 +35,8 @@ export function Brands() {
             één familie.
           </h2>
           <p data-reveal="2">
-            Kitchen4All en Sani4All delen hetzelfde DNA: eerlijke prijzen, slimme winkels, échte
-            begeleiding. Wij maken de marketing voor beide formules, van strategie tot campagne
-            tot materiaal op de vloer.
+            Eerlijke prijzen, slimme winkels, echte begeleiding. Wij maken de marketing voor
+            allebei.
           </p>
         </div>
         <div className="cards">

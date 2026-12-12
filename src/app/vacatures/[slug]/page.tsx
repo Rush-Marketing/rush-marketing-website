@@ -6,7 +6,24 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { Nav } from "@/components/nav";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { employees } from "@/data/employees";
 import { jobBySlug, jobs } from "@/data/jobs";
+import { sollicitatieStappen } from "@/data/sollicitatie";
+
+const werkwijze = [
+  {
+    title: "Echt ontzorgen",
+    body: "We doen wat we beloven en denken vooruit. Een plan is een afspraak.",
+  },
+  {
+    title: "Samen dichtbij",
+    body: "We kennen de ondernemers bij naam en helpen elkaar, ook tussen teams.",
+  },
+  {
+    title: "Steeds slimmer",
+    body: "Start before you're ready: gewoon doen, kijken wat werkt en beter maken.",
+  },
+];
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -38,6 +55,10 @@ export default async function JobPage({ params }: PageProps) {
   );
   const contactEmail = job.contactEmail ?? "info@rushmarketing.nl";
   const mailHref = `mailto:${contactEmail}?subject=${mailSubject}&body=${mailBody}`;
+  const collegas = job.teamSlug
+    ? employees.filter((e) => e.teamSlug === job.teamSlug && e.isLead)
+    : [];
+  const stef = employees.find((e) => e.name === "Stef Bosgoed");
 
   return (
     <>
@@ -109,12 +130,75 @@ export default async function JobPage({ params }: PageProps) {
                 ))}
               </ul>
 
-              <h2>Hoe we werken</h2>
+              <h2>Waar je terechtkomt</h2>
               <p className="how">
-                Samen op kantoor in Doetinchem, op woensdag vanuit huis. Maandag kookt er iemand
-                uit het team en lunchen we samen. Sporten onder werktijd, opleidingsbudget en
-                ruimte om te groeien. Meer lezen? <Link href="/#perks">Werken bij Rush →</Link>
+                Rush Marketing is het servicekantoor achter Kitchen4All en Sani4All: 49 winkels van
+                zelfstandige ondernemers, en we willen er elk jaar zo&apos;n tien bij. Met ruim twintig
+                collega&apos;s in Doetinchem doen we marketing, tech, data en franchise voor al die
+                winkels. Alles wat we doen moet je terugzien op de winkelvloer. We werken AI-first:
+                AI hoort bij ieders dagelijkse werk, en we leren het elkaar.
               </p>
+
+              <h2>Zo werken we</h2>
+              <div className="werkwijze">
+                {werkwijze.map((w) => (
+                  <div key={w.title}>
+                    <b>{w.title}</b>
+                    <p>{w.body}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="how">
+                Samen op kantoor in Doetinchem, op woensdag vanuit huis. Maandag kookt er iemand uit
+                het team en lunchen we samen. Elke week een uur sporten met een personal trainer in
+                werktijd, opleidingsbudget en vier teamdagen per jaar.{" "}
+                <Link href="/#projecten">Kijk wat we maken →</Link>
+              </p>
+
+              {collegas.length > 0 && (
+                <>
+                  <h2>Met wie je werkt</h2>
+                  <ul className="collegas">
+                    {collegas.map((c) => (
+                      <li key={c.name}>
+                        {c.avatarUrl ? (
+                          <Image src={c.avatarUrl} alt={c.name} width={120} height={120} />
+                        ) : (
+                          <span className="initials" aria-hidden="true">
+                            {c.name
+                              .split(" ")
+                              .map((w) => w[0])
+                              .slice(0, 2)
+                              .join("")}
+                          </span>
+                        )}
+                        <span>
+                          <b>{c.name}</b>
+                          <span>{c.role}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="how">
+                    <Link href="/#team">Bekijk het hele team →</Link>
+                  </p>
+                </>
+              )}
+
+              {!filled && job.eersteGesprek && (
+                <>
+                  <h2>Zo verloopt het</h2>
+                  <ol className="route">
+                    {sollicitatieStappen.map((st) => (
+                      <li key={st.n}>
+                        <span className="n">{st.n}</span>
+                        <b>{st.title}</b>
+                        <p>{st.body}</p>
+                      </li>
+                    ))}
+                  </ol>
+                </>
+              )}
             </div>
 
             <aside className="aside">
@@ -132,6 +216,12 @@ export default async function JobPage({ params }: PageProps) {
                   <dt>Locatie</dt>
                   <dd>Doetinchem</dd>
                 </div>
+                {job.facts?.map((f) => (
+                  <div key={f.label}>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </div>
+                ))}
               </dl>
               {filled ? (
                 <Link href="/#jobs" className="btn btn-primary">
@@ -141,6 +231,18 @@ export default async function JobPage({ params }: PageProps) {
                 <a href={mailHref} className="btn btn-primary">
                   Solliciteer
                 </a>
+              )}
+              {!filled && job.eersteGesprek && stef && (
+                <div className="contact-card">
+                  {stef.avatarUrl && (
+                    <Image src={stef.avatarUrl} alt={stef.name} width={112} height={112} />
+                  )}
+                  <span>
+                    <small>Je eerste gesprek is met</small>
+                    <b>{stef.name}</b>
+                    <span>Directeur Finance & Strategie</span>
+                  </span>
+                </div>
               )}
             </aside>
           </div>
@@ -162,6 +264,13 @@ export default async function JobPage({ params }: PageProps) {
               {contactEmail}
             </a>
           </div>
+          <Image
+            src="/logos/zo-fijn-script.png"
+            alt="Zo fijn kan 't zijn"
+            width={2417}
+            height={542}
+            className="slogan"
+          />
         </div>
       </section>
       )}
