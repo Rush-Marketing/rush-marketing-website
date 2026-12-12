@@ -1,3 +1,5 @@
+import type { TeamSlug } from "@/data/employees";
+
 /** "Vervuld": de rol is ingevuld. De vacature blijft zichtbaar, maar je kunt er niet meer op solliciteren. */
 export type JobStatus = "Nieuw" | "Open" | "Vervuld";
 
@@ -13,6 +15,15 @@ export type Job = {
   contactEmail?: string;
   /** Optionele sfeerfoto onder de kop, uit public/imagery. */
   image?: { src: string; alt: string; caption: string };
+  /**
+   * Extra regels voor "In het kort", uit de wervingsbriefing. Alleen invullen
+   * wat vaststaat; salaris pas na akkoord van de directie.
+   */
+  facts?: { label: string; value: string }[];
+  /** Team uit employees.ts: de teamlead verschijnt op de vacaturepagina. */
+  teamSlug?: TeamSlug;
+  /** Toont de sollicitatieroute en "je eerste gesprek is met Stef" (vaste rollen uit de wervingsbriefing). */
+  eersteGesprek?: boolean;
 };
 
 /**
@@ -27,23 +38,30 @@ export const jobs: Job[] = [
     status: "Nieuw",
     team: "Franchise & Lokale Activatie",
     summary:
-      "Alles wat onze 49 winkels aan het servicekantoor vragen, komt bij jou binnen. Jij beoordeelt het, zet het uit bij het juiste team en zorgt dat de ondernemer op tijd een goed antwoord krijgt. Zo weet elke winkel waar hij aan toe is, zonder gedoe.",
+      "Alles wat de 49 winkels van Kitchen4All en Sani4All aan het servicekantoor vragen, komt bij jou binnen. Een vraag over het winkelpakket, campagnemateriaal of een opening? Jij zorgt dat het geregeld wordt, door het juiste team, op tijd en zonder gedoe. Samen met de teamlead ga je langs bij de winkels, zodat je weet wat er bij de ondernemers speelt.",
     responsibilities: [
-      "Je bent het loket voor de winkels: je beoordeelt elke aanvraag, zet het werk uit bij het juiste team en controleert het resultaat voordat het naar de winkel gaat.",
-      "Je bewaakt wat we ondernemers beloven: een bevestiging binnen 48 uur, een status na 7 dagen en een antwoord binnen 14 dagen.",
-      "Je houdt ons planbord op orde. Elk item heeft een eigenaar, een werkdatum en een deadline, en jij stuurt op opvolging.",
-      "Je coördineert het winkelpakket, het campagnemateriaal en de communicatie rond winkelopeningen.",
-      "Je stuurt retail support en leveranciers aan, bewaakt budgetten en briefings, en verstuurt de maandrapportage per winkel.",
-      "Je gaat samen met de teamlead langs bij winkels en vertaalt wat je daar hoort naar een beter proces.",
+      "Alles wat de winkels aan het servicekantoor vragen, komt bij jou binnen. Jij beoordeelt het, zet het uit bij het juiste team en checkt het resultaat voordat het naar de winkel gaat.",
+      "Je houdt de beloftes aan onze ondernemers waar: een bevestiging binnen 48 uur, een status na 7 dagen en een antwoord binnen 14 dagen.",
+      "Je regelt het winkelpakket, campagnemateriaal en POS, en de communicatie rond winkelopeningen. Van de folder in de bus tot wat er op de openingsdag in de winkel hangt.",
+      "Je stuurt retail support en leveranciers aan, bewaakt budgetten en briefings, en stuurt elke maand de rapportage per winkel.",
+      "Je gaat samen met de teamlead langs bij de winkels. Wat je daar hoort, maak je het servicekantoor beter mee.",
+      "Je houdt ons planbord in Monday op orde: elk item een eigenaar, een werkdatum en een deadline. En je zit erachteraan als iets blijft liggen.",
     ],
     requirements: [
-      "Je bent een ervaren coördinator of projectmanager met een retailhart. Je draagt een proces, laat niets liggen en trekt op tijd aan de bel.",
-      "Een paar jaar ervaring met winkels, dealers of franchisenemers als interne klant, het liefst voor meerdere vestigingen tegelijk.",
-      "Je bent handig met systemen, bij voorkeur Monday of iets vergelijkbaars, en zet zelf structuur neer waar die ontbreekt.",
-      "Stevig en vriendelijk: je durft nee te zeggen, managet verwachtingen en houdt ondernemers en collega's aan afspraken.",
-      "HBO werk- en denkniveau. Ervaring met briefings aan externe partijen, budgetbewaking of lokale marketing is mooi meegenomen.",
-      "Je werkt 32 tot 40 uur per week.",
+      "Je hebt een paar jaar ervaring met winkels, dealers of franchisenemers, het liefst voor meerdere vestigingen tegelijk. Retail zit je in het bloed.",
+      "Je regelt het gewoon. Je laat niets liggen, houdt overzicht als het druk wordt en trekt op tijd aan de bel.",
+      "Je bent stevig en vriendelijk: je durft nee te zeggen, houdt ondernemers en collega's aan afspraken en blijft daarbij altijd klantvriendelijk.",
+      "Je bent handig met systemen zoals Monday, en zet zelf structuur neer waar die ontbreekt.",
+      "Je werkt graag met AI of wilt het leren. We werken AI-first en nemen je daarin mee.",
+      "HBO werk- en denkniveau. Ervaring met briefings aan externe partijen, budgetten of lokale marketing is mooi meegenomen.",
     ],
+    facts: [
+      { label: "Uren", value: "32 tot 40 uur, vier dagen kan" },
+      { label: "Contract", value: "12 maanden, met de intentie om door te gaan" },
+      { label: "Werkplek", value: "Kantoor Doetinchem, met bezoeken aan de winkels" },
+    ],
+    teamSlug: "franchise-activatie",
+    eersteGesprek: true,
   },
   {
     slug: "projectleider-winkelopeningen",
@@ -51,7 +69,7 @@ export const jobs: Job[] = [
     status: "Nieuw",
     team: "Franchise & Lokale Activatie",
     summary:
-      "Volgend jaar openen we tien nieuwe winkels, en jij hebt de regie. Van handtekening tot openingsdag: jij zorgt dat de planning klopt, de bouwpartners op tijd klaar zijn en de ondernemer weet wat er van hem wordt verwacht. Een fulltime rol vanuit Doetinchem, met veel dagen op locatie.",
+      "We willen elk jaar zo'n tien nieuwe winkels openen, en jij hebt de regie. Van handtekening tot openingsdag: jij zorgt dat de planning klopt, de bouwpartners op tijd klaar zijn en de ondernemer weet wat er van hem wordt verwacht. Een fulltime rol vanuit Doetinchem, met veel dagen op locatie.",
     responsibilities: [
       "Je bent eigenaar van het draaiboek per opening: planning, bouwpartners voor bouw, installatie, signing en inrichting, de bestelmomenten en de oplevering.",
       "Je begeleidt de ondernemer door het hele traject. Wat regelt hij zelf en wanneer, en wat doen wij vanuit het servicekantoor?",
@@ -69,6 +87,13 @@ export const jobs: Job[] = [
       "Mooi meegenomen: genoeg technische kennis om een aannemer scherp te houden, en ervaring met franchise of filiaalbedrijven.",
       "Je hebt rijbewijs B, want onze winkels staan door heel Nederland.",
     ],
+    facts: [
+      { label: "Uren", value: "40 uur" },
+      { label: "Contract", value: "12 maanden, met de intentie om door te gaan" },
+      { label: "Start", value: "Bij voorkeur 1 februari 2027" },
+    ],
+    teamSlug: "franchise-activatie",
+    eersteGesprek: true,
   },
   {
     slug: "developer",
@@ -93,6 +118,11 @@ export const jobs: Job[] = [
       "Mooi meegenomen: ervaring met Supabase, Payload, PostHog of marketing automation.",
       "Je hoeft niet uit de regio te komen.",
     ],
+    facts: [
+      { label: "Werkplek", value: "Twee dagen kantoor Doetinchem, de rest op afstand" },
+      { label: "Contract", value: "12 maanden, met de intentie om door te gaan" },
+    ],
+    eersteGesprek: true,
   },
   {
     slug: "formulemanager-kitchen4all",
@@ -117,7 +147,7 @@ export const jobs: Job[] = [
   {
     slug: "category-manager-sanitair",
     title: "Category manager sanitair",
-    status: "Nieuw",
+    status: "Vervuld",
     team: "Formulemanagement",
     summary:
       "Word jij de spil achter ons badkamerassortiment? Als Category Manager Sanitair bepaal jij wat er in de Sani4All-winkels staat en hangt. Je bent de schakel tussen scherpe inkoop en een aantrekkelijk aanbod op de winkelvloer.",
@@ -144,7 +174,7 @@ export const jobs: Job[] = [
     status: "Nieuw",
     team: "Franchise & Lokale Activatie",
     summary:
-      "Volgend jaar openen we tien nieuwe winkels, en daar hebben we jouw hulp bij nodig. Als werkvoorbereider maak jij van elk ontwerp een plan waar iedere bouwpartner direct mee aan de slag kan. Zo opent elke winkel op tijd en zonder gedoe, en zie jij jouw werk terug van Amersfoort tot Drachten. Als zzp'er voor twee tot drie dagen per week, vast kan ook. Start zo snel mogelijk.",
+      "We willen elk jaar zo'n tien nieuwe winkels openen, en daar hebben we jouw hulp bij nodig. Als werkvoorbereider maak jij van elk ontwerp een plan waar iedere bouwpartner direct mee aan de slag kan. Zo opent elke winkel op tijd en zonder gedoe, en zie jij jouw werk terug van Amersfoort tot Drachten. Als zzp'er voor twee tot drie dagen per week, vast kan ook. Start zo snel mogelijk.",
     responsibilities: [
       "Je werkt het ontwerp van onze interieurontwerper uit tot technische tekeningen: maatvoering, wanden en plafonds, het tegelplan en de punten voor stroom, water, afvoer en verlichting.",
       "Je maakt per bouwpartner een compleet pakket: tekeningen, uitvraag, hoeveelheden en de volgorde waarin iedereen aan de slag gaat.",

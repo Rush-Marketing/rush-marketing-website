@@ -1,120 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
-import { employees, employeesByTeam, teams, type Team } from "@/data/employees";
+import { employees, teams, type TeamSlug } from "@/data/employees";
 import { openJobs } from "@/data/jobs";
-
-function TeamRail({ team }: { team: Team }) {
-  const railRef = useRef<HTMLDivElement>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
-  const [hasOverflow, setHasOverflow] = useState(false);
-
-  const update = useCallback(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const overflow = rail.scrollWidth > rail.clientWidth + 8;
-    setHasOverflow(overflow);
-    setCanPrev(rail.scrollLeft > 8);
-    setCanNext(rail.scrollLeft < rail.scrollWidth - rail.clientWidth - 8);
-  }, []);
-
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-    update();
-    rail.addEventListener("scroll", update, { passive: true });
-    const ro = new ResizeObserver(update);
-    ro.observe(rail);
-    return () => {
-      rail.removeEventListener("scroll", update);
-      ro.disconnect();
-    };
-  }, [update]);
-
-  const scrollByCards = (dir: number) => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const step = Math.max(246, Math.floor(rail.clientWidth / 246) * 246);
-    const from = rail.scrollLeft;
-    rail.scrollBy({ left: dir * step, behavior: "smooth" });
-    // Sommige embedded browsers voeren smooth scroll niet uit; val dan terug op direct.
-    window.setTimeout(() => {
-      if (Math.abs(rail.scrollLeft - from) < 2) {
-        rail.scrollLeft = from + dir * step;
-      }
-      update();
-    }, 250);
-  };
-
-  const people = employeesByTeam(team.slug);
-  const openRoles = openJobs.filter((j) => j.team === team.name).length;
-
-  return (
-    <div className="team-rail" data-reveal>
-      <div className="head">
-        <div className="text">
-          <h3>{team.name}</h3>
-          <p>{team.description}</p>
-        </div>
-        <div className="side">
-          {openRoles > 0 ? (
-            <a href="#jobs" className="open-link">
-              {openRoles} open {openRoles === 1 ? "rol" : "rollen"} →
-            </a>
-          ) : null}
-          {hasOverflow ? (
-            <div className="arrows">
-              <button
-                type="button"
-                aria-label={`Vorige collega's van ${team.name}`}
-                onClick={() => scrollByCards(-1)}
-                disabled={!canPrev}
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                aria-label={`Volgende collega's van ${team.name}`}
-                onClick={() => scrollByCards(1)}
-                disabled={!canNext}
-              >
-                →
-              </button>
-            </div>
-          ) : null}
-        </div>
-      </div>
-      <div className="rail" ref={railRef}>
-        {people.map((p) => (
-          <div key={p.name} className="card" tabIndex={0}>
-            <div className="photo">
-              {p.avatarUrl ? (
-                <Image src={p.avatarUrl} alt={p.name} fill sizes="240px" quality={90} />
-              ) : (
-                <span className="initials" aria-hidden="true">
-                  {initials(p.name)}
-                </span>
-              )}
-              <div className="overlay">
-                <p className="bio">{p.bio}</p>
-                <p className="call">
-                  <b>Bel voor:</b> {p.callFor}
-                </p>
-              </div>
-            </div>
-            <div className="meta">
-              <b>{p.name}</b>
-              <span>{p.role}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /** Eerste letter van voor- en achternaam, zonder tussenvoegsels. */
 function initials(name: string): string {
@@ -123,6 +13,13 @@ function initials(name: string): string {
 }
 
 export function People() {
+  const [team, setTeam] = useState<TeamSlug | "alle">("alle");
+  const [all, setAll] = useState(false);
+
+  const current = teams.find((t) => t.slug === team);
+  const people = team === "alle" ? employees : employees.filter((e) => e.teamSlug === team);
+  const openRoles = current ? openJobs.filter((j) => j.team === current.name).length : 0;
+
   return (
     <section className="people" id="team">
       <div className="container">
@@ -135,15 +32,73 @@ export function People() {
             <br />
             Bij naam <em>en toenaam</em>.
           </h2>
-          <p data-reveal="2">
-            Geen stockfoto&apos;s, geen anoniem &quot;het team&quot;. Dit zijn de collega&apos;s
-            die elke dag aan Kitchen4All en Sani4All werken, en waarvoor je ze kunt bellen.
-          </p>
+          <p data-reveal="2">Geen stockfoto&apos;s. Dit zijn je collega&apos;s, en waarvoor je ze belt.</p>
         </div>
 
-        {teams.map((team) => (
-          <TeamRail key={team.slug} team={team} />
-        ))}
+        <div className="team-filters" role="group" aria-label="Kies een team" data-reveal="2">
+          <button type="button" aria-pressed={team === "alle"} onClick={() => setTeam("alle")}>
+            Iedereen <span>{employees.length}</span>
+          </button>
+          {teams.map((t) => (
+            <button
+              key={t.slug}
+              type="button"
+              aria-pressed={team === t.slug}
+              onClick={() => setTeam(t.slug)}
+            >
+              {t.name} <span>{employees.filter((e) => e.teamSlug === t.slug).length}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="team-note" aria-live="polite">
+          {current ? (
+            <p>
+              {current.description}
+              {openRoles > 0 ? (
+                <>
+                  {" "}
+                  <a href="#jobs">
+                    {openRoles} open {openRoles === 1 ? "rol" : "rollen"} →
+                  </a>
+                </>
+              ) : null}
+            </p>
+          ) : (
+            <p>Kies een team, of bekijk iedereen. Op elke foto staat waarvoor je iemand belt.</p>
+          )}
+        </div>
+
+        <ul className={`team-grid${team !== "alle" || all ? " open" : ""}`} key={team}>
+          {people.map((p, i) => (
+            <li key={p.name} className="card" tabIndex={0} style={{ "--i": i } as React.CSSProperties}>
+              <div className="photo">
+                {p.avatarUrl ? (
+                  <Image src={p.avatarUrl} alt={p.name} fill sizes="(max-width: 560px) 45vw, 220px" quality={90} />
+                ) : (
+                  <span className="initials" aria-hidden="true">
+                    {initials(p.name)}
+                  </span>
+                )}
+                <div className="overlay">
+                  <p className="bio">{p.bio}</p>
+                  <p className="call">
+                    <b>Bel voor:</b> {p.callFor}
+                  </p>
+                </div>
+              </div>
+              <div className="meta">
+                <b>{p.name}</b>
+                <span>{p.role}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        {team === "alle" && !all ? (
+          <button type="button" className="btn btn-primary team-more" onClick={() => setAll(true)}>
+            Toon alle {employees.length} collega&apos;s
+          </button>
+        ) : null}
       </div>
     </section>
   );

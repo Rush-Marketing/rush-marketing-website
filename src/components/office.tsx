@@ -54,9 +54,7 @@ export function Office() {
             graag <em>bent</em>.
           </h2>
           <p data-reveal="2">
-            Kookstudio, vide, lounge en een tafel die elke maandag gedekt wordt. Op maandag
-            kookt een collega de lunch, op woensdag werken we thuis, en de rest van de week
-            zie je ons hier: werkend, sparrend, af en toe bakkend.
+            Kookstudio, vide, lounge en een tafel die elke maandag gedekt wordt.
           </p>
         </div>
         <div className="mosaic">
