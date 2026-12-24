@@ -290,6 +290,7 @@ a {
 }
 
 .nav .logo {
+  flex-shrink: 0;
   white-space: nowrap;
   display: flex;
   align-items: center;
@@ -309,14 +310,14 @@ a {
 
 .nav ul {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   list-style: none;
 }
 
 .nav ul a {
   display: inline-block;
   white-space: nowrap;
-  padding: 8px 14px;
+  padding: 8px 10px;
   border-radius: 999px;
   font-size: 14.5px;
   color: var(--text-muted);
@@ -331,6 +332,7 @@ a {
 }
 
 .nav .btn {
+  flex-shrink: 0;
   padding: 10px 20px;
   font-size: 14px;
 }
@@ -1926,6 +1928,13 @@ footer .bottom a:hover {
   .nav ul a {
     padding: 8px 9px;
     font-size: 13.5px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .nav ul a {
+    padding: 8px 6px;
+    font-size: 13px;
   }
 }
 
